@@ -20,9 +20,9 @@ export function BrandMark({ className }: { className?: string }) {
 
 export function Brand() {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex min-w-0 items-center gap-2.5">
       <BrandMark />
-      <span className="font-display text-2xl leading-none tracking-tight">{APP_NAME}</span>
+      <span className="truncate font-display text-xl leading-none tracking-tight sm:text-2xl">{APP_NAME}</span>
     </span>
   );
 }

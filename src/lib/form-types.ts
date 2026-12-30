@@ -1,4 +1,4 @@
-export const APP_NAME = "Homeform";
+export const APP_NAME = "Lovable Forms Aggregator";
 
 export type FieldType = "short" | "long" | "email" | "number" | "choice" | "multi" | "date";
 

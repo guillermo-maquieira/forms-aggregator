@@ -34,7 +34,7 @@ export const Route = createFileRoute("/d/$deptId/forms/$formId")({
     return null;
   },
   head: () => {
-    const title = "Edit form — Homeform";
+    const title = "Edit form — Lovable Forms Aggregator";
     const description = "Build a department form: questions, preview and responses. Demo with sample data.";
     return {
       meta: [

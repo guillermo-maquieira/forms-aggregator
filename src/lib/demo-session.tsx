@@ -20,7 +20,7 @@ interface DemoContextValue extends DemoState {
   removeForm: (formId: string) => void;
 }
 
-const STORAGE_KEY = "homeform-demo-v1";
+const STORAGE_KEY = "forms-aggregator-demo-v1";
 const EMPTY: DemoState = { department: null, forms: [], removed: [] };
 
 const DemoContext = createContext<DemoContextValue | null>(null);

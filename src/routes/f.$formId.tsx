@@ -15,7 +15,7 @@ export const Route = createFileRoute("/f/$formId")({
     return { title: form?.title ?? null, description: form?.description ?? null };
   },
   head: ({ loaderData }) => {
-    const title = loaderData?.title ? `${loaderData.title} — Homeform` : "Form — Homeform";
+    const title = loaderData?.title ? `${loaderData.title} — Lovable Forms Aggregator` : "Form — Lovable Forms Aggregator";
     const description = loaderData?.description ?? "A demo form. Submitting it sends nothing.";
     return {
       meta: [

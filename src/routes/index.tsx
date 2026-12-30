@@ -12,7 +12,7 @@ import { useDemo } from "@/lib/demo-session";
 import { demoSignIn } from "@/lib/forms.functions";
 import { departmentsQuery } from "@/lib/forms.queries";
 
-const TITLE = "Homeform — department forms that stay in-house";
+const TITLE = "Lovable Forms Aggregator — department forms that stay in-house";
 const DESCRIPTION =
   "A demo of forms each department creates and owns. Sign in with a sample account such as hr@lovable.com and build one.";
 
@@ -73,12 +73,12 @@ function Index() {
   return (
     <div className="min-h-screen paper-grid">
       <DemoStrip />
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+      <header className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-5 sm:px-6">
         <Brand />
         <Link
           to="/f/$formId"
           params={{ formId: "classroom-credits" }}
-          className="inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline"
         >
           See a sample form
           <ArrowUpRight className="size-4" />

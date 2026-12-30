@@ -19,7 +19,7 @@ export const Route = createFileRoute("/d/$deptId/")({
     return { name: workspace.department.name };
   },
   head: ({ loaderData }) => {
-    const title = loaderData ? `${loaderData.name} forms — Homeform` : "Workspace — Homeform";
+    const title = loaderData ? `${loaderData.name} forms — Lovable Forms Aggregator` : "Workspace — Lovable Forms Aggregator";
     const description = "A department's own forms and responses, in a demo with sample data.";
     return {
       meta: [

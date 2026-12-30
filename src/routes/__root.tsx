@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Homeform — department forms that stay in-house" },
+      { title: "Lovable Forms Aggregator — department forms that stay in-house" },
       { name: "description", content: "A demo of forms each department creates and owns, with sample accounts and sample data." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Homeform — department forms that stay in-house" },
+      { property: "og:title", content: "Lovable Forms Aggregator — department forms that stay in-house" },
       { property: "og:description", content: "A demo of forms each department creates and owns, with sample accounts and sample data." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
