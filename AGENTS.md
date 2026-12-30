@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Sample data lives in `src/lib/sample-data.server.ts` and reaches the app only through the read-only server functions in `src/lib/forms.functions.ts`. Why: one place to swap for a real database later.
+- The demo session (who is signed in, forms created or edited) is client-only in `src/lib/demo-session.tsx`, kept in sessionStorage. Why: the demo must not persist anything.
+- Submitting a form makes no network request and there is no server function that accepts answers. Why: the owner requires that no real data is sent.

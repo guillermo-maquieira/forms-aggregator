@@ -10,33 +10,64 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FFormIdRouteImport } from './routes/f.$formId'
+import { Route as DDeptIdIndexRouteImport } from './routes/d.$deptId.index'
+import { Route as DDeptIdFormsFormIdRouteImport } from './routes/d.$deptId.forms.$formId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FFormIdRoute = FFormIdRouteImport.update({
+  id: '/f/$formId',
+  path: '/f/$formId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DDeptIdIndexRoute = DDeptIdIndexRouteImport.update({
+  id: '/d/$deptId/',
+  path: '/d/$deptId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DDeptIdFormsFormIdRoute = DDeptIdFormsFormIdRouteImport.update({
+  id: '/d/$deptId/forms/$formId',
+  path: '/d/$deptId/forms/$formId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/f/$formId': typeof FFormIdRoute
+  '/d/$deptId/': typeof DDeptIdIndexRoute
+  '/d/$deptId/forms/$formId': typeof DDeptIdFormsFormIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/f/$formId': typeof FFormIdRoute
+  '/d/$deptId': typeof DDeptIdIndexRoute
+  '/d/$deptId/forms/$formId': typeof DDeptIdFormsFormIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/f/$formId': typeof FFormIdRoute
+  '/d/$deptId/': typeof DDeptIdIndexRoute
+  '/d/$deptId/forms/$formId': typeof DDeptIdFormsFormIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/f/$formId' | '/d/$deptId/' | '/d/$deptId/forms/$formId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/f/$formId' | '/d/$deptId' | '/d/$deptId/forms/$formId'
+  id:
+    '__root__' | '/' | '/f/$formId' | '/d/$deptId/' | '/d/$deptId/forms/$formId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FFormIdRoute: typeof FFormIdRoute
+  DDeptIdIndexRoute: typeof DDeptIdIndexRoute
+  DDeptIdFormsFormIdRoute: typeof DDeptIdFormsFormIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +79,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/f/$formId': {
+      id: '/f/$formId'
+      path: '/f/$formId'
+      fullPath: '/f/$formId'
+      preLoaderRoute: typeof FFormIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/d/$deptId/': {
+      id: '/d/$deptId/'
+      path: '/d/$deptId'
+      fullPath: '/d/$deptId/'
+      preLoaderRoute: typeof DDeptIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/d/$deptId/forms/$formId': {
+      id: '/d/$deptId/forms/$formId'
+      path: '/d/$deptId/forms/$formId'
+      fullPath: '/d/$deptId/forms/$formId'
+      preLoaderRoute: typeof DDeptIdFormsFormIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FFormIdRoute: FFormIdRoute,
+  DDeptIdIndexRoute: DDeptIdIndexRoute,
+  DDeptIdFormsFormIdRoute: DDeptIdFormsFormIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
