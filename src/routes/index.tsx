@@ -80,7 +80,8 @@ function Index() {
           params={{ formId: "classroom-credits" }}
           className="inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline"
         >
-          See a sample form
+          <span className="hidden sm:inline">See a sample form</span>
+          <span className="sm:hidden">Sample</span>
           <ArrowUpRight className="size-4" />
         </Link>
       </header>

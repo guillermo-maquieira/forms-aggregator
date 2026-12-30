@@ -22,7 +22,7 @@ export function Brand() {
   return (
     <span className="flex min-w-0 items-center gap-2.5">
       <BrandMark />
-      <span className="truncate font-display text-xl leading-none tracking-tight sm:text-2xl">{APP_NAME}</span>
+      <span className="truncate font-display text-lg leading-none tracking-tight sm:text-2xl">{APP_NAME}</span>
     </span>
   );
 }
